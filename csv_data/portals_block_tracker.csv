@@ -1,0 +1,6 @@
+chain,last_processed_block,last_processed_timestamp,status
+ethereum,23240962,2025-08-28T09:59:24.355783,completed
+polygon,75766645,2025-08-28T09:59:24.781236,completed
+optimism,140400793,2025-08-28T09:59:25.104816,completed
+arbitrum,373244948,2025-08-28T09:59:25.456213,completed
+base,34805509,2025-08-28T09:59:25.930279,completed

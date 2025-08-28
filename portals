@@ -1,0 +1,67 @@
+#!/bin/bash
+
+# Portals Affiliate Fee Tracker - Quick Command
+# This script provides quick access to common Portals operations
+
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Change to the script directory
+cd "$SCRIPT_DIR"
+
+# Check if virtual environment exists
+if [ ! -d "venv" ]; then
+    echo "❌ Virtual environment not found. Please run ./install.sh first."
+    exit 1
+fi
+
+# Activate virtual environment
+source venv/bin/activate
+
+# Check if .env file exists
+if [ ! -f ".env" ]; then
+    echo "❌ .env file not found. Please run ./install.sh first."
+    exit 1
+fi
+
+# Function to show usage
+show_usage() {
+    echo "🚀 Portals Affiliate Fee Tracker - Quick Commands"
+    echo ""
+    echo "Usage: ./portals [command]"
+    echo ""
+    echo "Commands:"
+    echo "  run          - Start the Portals listener (interactive)"
+    echo "  scan         - Quick scan of recent blocks"
+    echo "  test         - Test the listener with known transactions"
+    echo "  help         - Show this help message"
+    echo ""
+    echo "Examples:"
+    echo "  ./portals run    - Start interactive listener"
+    echo "  ./portals scan   - Quick block scan"
+    echo "  ./portals test   - Test functionality"
+    echo ""
+}
+
+# Main command logic
+case "${1:-run}" in
+    "run")
+        echo "🚀 Starting Portals listener..."
+        python run_portals.py
+        ;;
+    "scan")
+        echo "🔍 Quick scanning recent blocks..."
+        python run_portals.py --max-blocks 50
+        ;;
+    "test")
+        echo "🧪 Testing Portals listener..."
+        python corrected_august_25_analysis.py
+        ;;
+    "help"|"-h"|"--help")
+        show_usage
+        ;;
+    *)
+        echo "🚀 Starting Portals listener (default)..."
+        python run_portals.py
+        ;;
+esac
